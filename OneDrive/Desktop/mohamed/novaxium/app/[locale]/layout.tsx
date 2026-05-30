@@ -2,6 +2,7 @@ import { Inter, Cairo } from "next/font/google";
 import { notFound } from "next/navigation";
 import { isValidLocale, getDirection, locales, type Locale } from "@/lib/i18n";
 import { BackgroundFX } from "@/components/fx/BackgroundFX";
+import { ThemeOnScroll } from "@/components/fx/ThemeOnScroll";
 import "@/app/globals.css";
 
 const inter = Inter({
@@ -40,10 +41,10 @@ export default async function LocaleLayout({
       : `${inter.variable} font-sans`;
 
   return (
-    <html lang={locale} dir={dir}>
+    <html lang={locale} dir={dir} data-theme="dark">
       <body className={fontClass}>
         <BackgroundFX />
-        {children}
+        <ThemeOnScroll>{children}</ThemeOnScroll>
       </body>
     </html>
   );

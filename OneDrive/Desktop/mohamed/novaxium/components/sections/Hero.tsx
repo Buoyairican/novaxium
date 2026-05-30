@@ -89,7 +89,7 @@ export function Hero({ locale, t }: HeroProps) {
   };
 
   return (
-    <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden pt-24 text-center">
+    <section data-section-theme="dark" className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden pt-24 text-center">
       {/* Logo background visual — bottom-end corner, out of text zone */}
       <div
         ref={logoRef}

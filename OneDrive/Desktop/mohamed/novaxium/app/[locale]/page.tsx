@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
-// import { SolutionsSection } from "@/components/sections/SolutionsSection";
+import { SolutionsSection } from "@/components/sections/SolutionsSection";
 // import { SecuritySection } from "@/components/sections/SecuritySection";
 // import { ComparisonSection } from "@/components/sections/ComparisonSection";
 // import { FusionSection } from "@/components/sections/FusionSection";
@@ -44,7 +44,7 @@ export default async function Page({
     <main>
       <Navbar locale={locale as Locale} t={t} />
       <Hero locale={locale as Locale} t={t} />
-      {/* <SolutionsSection locale={locale} t={t} /> */}
+      <SolutionsSection locale={locale as Locale} t={t} />
       {/* <SecuritySection locale={locale} t={t} /> */}
       {/* <ComparisonSection locale={locale} t={t} /> */}
       {/* <FusionSection locale={locale} t={t} /> */}

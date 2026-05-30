@@ -26,10 +26,10 @@ export function Button({
           "motion-reduce:transition-none motion-reduce:hover:brightness-110",
         ],
         variant === "secondary" && [
-          "border border-white/[0.10] bg-transparent px-[28px] py-[14px] text-text-primary",
+          "border border-[var(--border)] bg-transparent px-[28px] py-[14px] text-[var(--text-primary)]",
           "motion-safe:transition-[transform,background-color,border-color] motion-safe:duration-200",
-          "motion-safe:hover:border-white/[0.20] motion-safe:hover:bg-white/[0.06]",
-          "motion-reduce:hover:bg-white/[0.05]",
+          "motion-safe:hover:border-[var(--border-hover)] motion-safe:hover:bg-[var(--surface)]",
+          "motion-reduce:hover:bg-[var(--surface)]",
         ],
         className
       )}

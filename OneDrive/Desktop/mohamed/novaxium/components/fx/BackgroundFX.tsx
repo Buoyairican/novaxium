@@ -2,7 +2,7 @@ export function BackgroundFX() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      className="bg-fx pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
       {/* Layer 1: Aurora mesh — slow drifting gradient blobs */}
       <div className="bg-fx-aurora absolute inset-0" />

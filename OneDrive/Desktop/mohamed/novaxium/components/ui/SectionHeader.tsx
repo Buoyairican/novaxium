@@ -28,7 +28,7 @@ export function SectionHeader({
     >
       <div className="mb-4 flex items-center gap-3">
         {number && (
-          <span className="text-xs font-medium tracking-widest text-text-faint">
+          <span className="text-xs font-medium tracking-widest text-[var(--text-faint)]">
             {number}
           </span>
         )}
@@ -36,11 +36,11 @@ export function SectionHeader({
           {eyebrow}
         </span>
       </div>
-      <h2 className="text-[clamp(2.4rem,4.5vw,4.5rem)] font-bold leading-[1.1] tracking-tight text-text-primary">
+      <h2 className="text-[clamp(2.4rem,4.5vw,4.5rem)] font-bold leading-[1.1] tracking-tight text-[var(--text-primary)]">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-5 text-lg leading-relaxed text-text-muted">
+        <p className="mt-5 text-lg leading-relaxed text-[var(--text-muted)]">
           {subtitle}
         </p>
       )}

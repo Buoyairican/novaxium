@@ -28,14 +28,45 @@
   --section-padding-mobile: 80px;
 }
 
+/* Semantic theme variables — dark default */
+:root,
+html[data-theme="dark"] {
+  --bg: #0a0a0f;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-hover: rgba(255, 255, 255, 0.055);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --text-primary: #f5f5f7;
+  --text-muted: #a1a1aa;
+  --text-faint: rgba(255, 255, 255, 0.45);
+}
+
+html[data-theme="light"] {
+  --bg: #ebedf1;
+  --surface: #ffffff;
+  --surface-hover: #f7f8fa;
+  --border: rgba(10, 10, 15, 0.08);
+  --border-hover: rgba(10, 10, 15, 0.14);
+  --text-primary: #0a0a0f;
+  --text-muted: #52525b;
+  --text-faint: rgba(10, 10, 15, 0.45);
+}
+
+/* Fade dark background visuals on light sections */
+html[data-theme="light"] .bg-fx {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
 body {
-  background-color: var(--color-bg);
-  color: var(--color-text-primary);
+  background-color: var(--bg);
+  color: var(--text-primary);
   font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 ::selection {
