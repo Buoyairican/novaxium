@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #0a0a0f;
+  --color-bg-soft: #0c0c12;
+
+  --color-text-primary: #f5f5f7;
+  --color-text-muted: #a1a1aa;
+  --color-text-faint: rgba(255, 255, 255, 0.45);
+
+  --color-surface: rgba(255, 255, 255, 0.03);
+  --color-surface-hover: rgba(255, 255, 255, 0.055);
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-hover: rgba(255, 255, 255, 0.18);
+
+  --color-violet: #7c3aed;
+  --color-indigo: #4f46e5;
+  --color-teal: #0d9488;
+  --color-emerald: #10b981;
+
+  --radius-card: 24px;
+  --radius-panel: 32px;
+  --radius-pill: 999px;
+
+  --container-width: 1200px;
+  --section-padding-desktop: 140px;
+  --section-padding-tablet: 110px;
+  --section-padding-mobile: 80px;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(124, 58, 237, 0.3);
+  color: var(--color-text-primary);
+}
+
+/* BackgroundFX — Layer 1: Aurora mesh */
+.bg-fx-aurora {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 20%, rgba(124, 58, 237, 0.45) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 50% at 85% 70%, rgba(79, 70, 229, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(124, 58, 237, 0.2) 0%, transparent 50%);
+  background-size: 200% 200%;
+  background-position: 0% 0%;
+  animation: aurora-drift 100s ease infinite alternate;
+}
+
+@keyframes aurora-drift {
+  0% { background-position: 0% 0%; }
+  25% { background-position: 50% 30%; }
+  50% { background-position: 100% 60%; }
+  75% { background-position: 30% 80%; }
+  100% { background-position: 60% 20%; }
+}
+
+/* BackgroundFX — Layer 2: Dot grid */
+.bg-fx-grid {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 0%, transparent 70%);
+}
+
+/* BackgroundFX — Layer 3: Grain */
+.bg-fx-grain {
+  background-image: url("/noise.svg");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.025;
+}
+
+/* Hero scan line */
+.scan-line {
+  animation: scan-sweep 3s ease-in-out infinite;
+}
+
+@keyframes scan-sweep {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(20px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .bg-fx-aurora {
+    animation: none !important;
+  }
+}
